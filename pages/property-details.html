@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details | Velora Properties</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>`n    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>`n    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body data-page="properties">
+    <div id="webgl-container"></div>
+
+    <header class="site-header"></header>
+
+    <main class="main-content section-padding">
+        <div class="container">
+            <a href="properties.html" class="btn-secondary" style="margin-bottom: var(--spacing-xl);">← Back to Properties</a>
+            
+            <div class="image-gallery">
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80" alt="Main" class="main-img">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Detail 1">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Detail 2">
+            </div>
+
+        <div class="property-details-grid">
+            <div>
+                <p class="label-md" style="color: var(--color-primary); margin-bottom: var(--spacing-sm);">Residential</p>
+                <h1 class="display-lg contact-heading" style="line-height: 1.1;">The Glass Pavilion</h1>
+                <p class="body-md" style="font-size: 16px; margin: var(--spacing-md) 0;">Los Angeles, CA</p>
+                
+                <div class="property-stats-bar">
+                    <div>
+                        <p class="label-md">Bedrooms</p>
+                        <p class="stats-value">4</p>
+                    </div>
+                    <div>
+                        <p class="label-md">Bathrooms</p>
+                        <p class="stats-value">3</p>
+                    </div>
+                    <div>
+                        <p class="label-md">Area</p>
+                        <p class="stats-value">3,200 sqft</p>
+                    </div>
+                    <div>
+                        <p class="label-md">Price</p>
+                        <p class="stats-value" style="color: var(--color-primary);">$2,500,000</p>
+                    </div>
+                </div>
+
+                <h3 class="label-md" style="margin-bottom: var(--spacing-md);">Description</h3>
+                <p class="body-md" style="color: var(--color-secondary); font-size: 14px; line-height: 1.8;">
+                    A masterpiece of modern architecture, The Glass Pavilion offers unparalleled views and seamless integration with the surrounding landscape. 
+                    Featuring floor-to-ceiling glass walls, open-concept living spaces, and sustainable materials throughout. 
+                    This property represents the pinnacle of minimalist luxury and thoughtful design.
+                </p>
+            </div>
+
+            <div>
+                <div class="inquiry-box">
+                    <h3 class="label-md" style="margin-bottom: var(--spacing-xl);">Inquire About This Property</h3>
+                    <form id="inquiry-form">
+                        <div id="form-fields-container"></div>
+                        <button type="submit" class="btn-secondary" style="width: 100%; margin-top: var(--spacing-md); border-bottom-width: 2px;">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+            </div>
+            
+            <div style="margin-top: var(--spacing-3xl); padding-top: var(--spacing-2xl); border-top: 1px solid var(--color-border);">
+                <h3 class="label-md" style="margin-bottom: var(--spacing-md);">Location</h3>
+                <p class="body-md" style="color: var(--color-secondary); margin-bottom: var(--spacing-lg); display: flex; align-items: center; gap: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    123 Horizon Drive, Hollywood Hills, Los Angeles, CA 90068
+                </p>
+                <div style="width: 100%; height: 450px; border: 1px solid var(--color-border); filter: grayscale(1) invert(0.05); transition: filter 0.3s ease;" onmouseover="this.style.filter='grayscale(0.5)'" onmouseout="this.style.filter='grayscale(1) invert(0.05)'">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.71522036502!2d-118.32397148478497!3d34.09374578059533!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bf07045279df%3A0xfdb9c986bc907c6d!2sHollywood%20Hills%2C%20Los%20Angeles%2C%20CA!5e0!3m2!1sen!2sus!4v1651493035123!5m2!1sen!2sus" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        components.header = '../components/header.html';
+        components.footer = '../components/footer.html';
+        components.formField = '../components/form-fields.html';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const formContainer = document.getElementById('form-fields-container');
+            const fields = [
+                { id: 'name', label: 'Full Name', type: 'text', name: 'name', placeholder: 'John Doe', required: 'true' },
+                { id: 'email', label: 'Email Address', type: 'email', name: 'email', placeholder: 'john@example.com', required: 'true' },
+                { id: 'phone', label: 'Phone Number', type: 'tel', name: 'phone', placeholder: '+1 (555) 000-0000', required: 'false' }
+            ];
+
+            for (const field of fields) {
+                const fieldHtml = await renderTemplate(components.formField, field);
+                formContainer.innerHTML += fieldHtml;
+            }
+
+            // Manually add textarea for message
+            formContainer.innerHTML += `
+                <div class="form-field">
+                    <label class="label-md" for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" placeholder="I'm interested in this property..." required></textarea>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
+

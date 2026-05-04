@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Velora Properties</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>`n    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>`n    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body data-page="about">
+    <div id="webgl-container"></div>
+
+    <header class="site-header"></header>
+
+    <main class="main-content">
+        <section class="reveal section-padding">
+            <div class="container">
+                <p class="label-md" style="color: var(--color-primary); margin-bottom: var(--spacing-md);">Our Vision</p>
+                <h1 class="display-lg contact-heading" style="line-height: 1.3; margin-bottom: var(--spacing-2xl);">Redefining <br> Modern Horizon</h1>
+                
+                <div class="reveal about-grid">
+                    <div>
+                        <p class="body-md" style="font-size: 16px; color: var(--color-text-secondary); line-height: 1.6;">
+                            Founded in 2026, Velora Properties was born from a desire to merge technical precision with poetic space. 
+                            We believe that the places we inhabit profoundly shape our experience of the world.
+                        </p>
+                        <p class="body-md" style="margin-top: var(--spacing-lg); color: var(--color-secondary);">
+                            Our team of architects, designers, and real estate experts work in tandem to identify, design, and deliver properties that stand as testaments to contemporary living. 
+                            We don't just sell houses; we curate environments that foster well-being, creativity, and connection.
+                        </p>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Studio" style="width: 100%; border: 1px solid var(--color-border);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-padding">
+            <div class="container">
+                <h2 class="label-md" style="margin-bottom: var(--spacing-2xl); font-size: 14px;">The Core Team</h2>
+                <div class="grid-properties" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Team 1" style="width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: var(--spacing-md);">
+                        <h4 class="label-md">Alex Rivera</h4>
+                        <p class="body-md" style="color: var(--color-secondary);">Principal Architect</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Team 2" style="width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: var(--spacing-md);">
+                        <h4 class="label-md">Elena Vance</h4>
+                        <p class="body-md" style="color: var(--color-secondary);">Design Director</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80" alt="Team 3" style="width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: var(--spacing-md);">
+                        <h4 class="label-md">Julian Chen</h4>
+                        <p class="body-md" style="color: var(--color-secondary);">Real Estate Lead</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="cta-section"></div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        components.header = '../components/header.html';
+        components.footer = '../components/footer.html';
+        components.cta = '../components/cta-section.html';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadComponent('#cta-section', components.cta);
+        });
+    </script>
+</body>
+</html>
+

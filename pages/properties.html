@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties | Velora Properties</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body data-page="properties">
+    <div id="webgl-container"></div>
+    <div id="filter-backdrop" class="filter-backdrop"></div>
+
+    <header class="site-header"></header>
+
+    <main class="main-content section-padding">
+        <div class="container">
+            <div class="flex-between" style="margin-bottom: var(--spacing-2xl); align-items: flex-end;">
+                <h1 class="display-lg" style="font-size: clamp(32px, 5vw, 64px); margin: 0;">All Properties</h1>
+                <button id="filter-toggle" class="btn-secondary" style="display: none;">Filters</button>
+            </div>
+            
+            <div class="properties-layout">
+                <div id="filter-panel-container"></div>
+                
+                <div style="width: 100%;">
+                    <div id="no-results" style="display: none; padding: 100px 20px; text-align: center; border: 1px dashed var(--color-border); width: 100%; margin-bottom: var(--spacing-xl);">
+                        <h3 class="label-md" style="margin-bottom: var(--spacing-md); font-size: 16px;">No matches found</h3>
+                        <p class="body-md" style="color: var(--color-secondary); margin-bottom: var(--spacing-xl);">We couldn't find any properties matching your current criteria.</p>
+                        <button onclick="document.getElementById('reset-filters').click()" class="btn-secondary">Reset all filters</button>
+                    </div>
+                    
+                    <div id="properties-grid" class="grid-properties">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        components.header = '../components/header.html';
+        components.footer = '../components/footer.html';
+        components.propertyCard = '../components/property-card.html';
+        components.filterPanel = '../components/filter-panel.html';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            loadComponent('#filter-panel-container', components.filterPanel, () => {
+                // Re-initialize filtering logic after component is loaded
+                if (typeof initFiltering === 'function') initFiltering();
+                if (typeof initCustomSelects === 'function') initCustomSelects();
+            });
+
+            const grid = document.getElementById('properties-grid');
+            const properties = [
+                { id: 1, title: 'The Glass Pavilion', location: 'Los Angeles, CA', price: 2500000, price_formatted: '2,500,000', beds: 4, baths: 3, sqft: 3200, image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80', category: 'residential' },
+                { id: 2, title: 'Concrete Minimalist', location: 'Austin, TX', price: 1200000, price_formatted: '1,200,000', beds: 3, baths: 2, sqft: 2100, image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80', category: 'residential' },
+                { id: 3, title: 'Urban Loft V2', location: 'New York, NY', price: 1850000, price_formatted: '1,850,000', beds: 2, baths: 2, sqft: 1800, image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80', category: 'residential' },
+                { id: 4, title: 'Brutalist Office', location: 'Chicago, IL', price: 4500000, price_formatted: '4,500,000', beds: 0, baths: 4, sqft: 8500, image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80', category: 'commercial' },
+                { id: 5, title: 'Sunset Penthouse', location: 'Miami, FL', price: 3200000, price_formatted: '3,200,000', beds: 3, baths: 3, sqft: 2800, image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80', category: 'residential' },
+                { id: 6, title: 'Modern Studio', location: 'Seattle, WA', price: 850000, price_formatted: '850,000', beds: 1, baths: 1, sqft: 900, image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80', category: 'residential' }
+            ];
+
+            for (const prop of properties) {
+                const cardHtml = await renderTemplate(components.propertyCard, prop);
+                grid.innerHTML += cardHtml;
+            }
+        });
+    </script>
+</body>
+</html>
+

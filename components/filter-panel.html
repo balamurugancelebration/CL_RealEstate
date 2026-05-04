@@ -1,0 +1,39 @@
+<aside class="filter-panel">
+    <div class="flex-between" style="margin-bottom: var(--spacing-xl);">
+        <h3 class="label-md" style="margin: 0;">Filters</h3>
+        <button id="filter-close" class="btn-secondary" style="display: none; padding: 8px 12px; border: none;">✕</button>
+    </div>
+    
+    <div class="filter-group">
+        <label class="label-md">Property Type</label>
+        <select id="filter-type">
+            <option value="all">All Types</option>
+            <option value="residential">Residential</option>
+            <option value="commercial">Commercial</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label class="label-md">Price Range</label>
+        <select id="filter-price">
+            <option value="all">Any Price</option>
+            <option value="0-1000000">Under $1M</option>
+            <option value="1000000-2000000">$1M - $2M</option>
+            <option value="2000000-3000000">$2M - $3M</option>
+            <option value="3000000+">$3M+</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label class="label-md">Bedrooms</label>
+        <select id="filter-beds">
+            <option value="any">Any</option>
+            <option value="1">1+</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+            <option value="4">4+</option>
+        </select>
+    </div>
+
+    <button class="btn-secondary" id="reset-filters" style="width: 100%; margin-top: var(--spacing-md);">Reset Filters</button>
+</aside>
